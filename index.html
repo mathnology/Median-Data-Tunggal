@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Median Data Tunggal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .pulse-animation { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+        .crossed-out { text-decoration: line-through; color: #ef4444; opacity: 0.6; }
+        .median-highlight { background-color: #fef3c7; padding: 2px 6px; border-radius: 4px; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <div class="flex justify-center mb-4">
+                <img src="https://raw.githubusercontent.com/mathnology/Penelitian-Relevan/refs/heads/main/gif%20mathnology.gif" 
+                     alt="Mathnology Logo" 
+                     class="h-20 w-auto object-contain"
+                     onerror="this.style.display='none';">
+            </div>
+            <h1 class="text-4xl font-bold text-indigo-800 mb-2">📊 Pembelajaran Median Data Tunggal</h1>
+            <p class="text-gray-600 text-lg">Pelajari cara menentukan median dengan mudah dan interaktif</p>
+        </div>
+
+        <!-- Penjelasan Teori -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-indigo-700 mb-4 flex items-center">
+                📚 Apa itu Median?
+            </h2>
+            <div class="space-y-4 text-gray-700">
+                <p class="text-lg">Median adalah nilai tengah dari sekumpulan data yang telah diurutkan dari terkecil ke terbesar. Median membagi data menjadi dua bagian yang sama banyak.</p>
+                
+                <div class="bg-indigo-50 p-4 rounded-lg border-l-4 border-indigo-400">
+                    <h3 class="font-semibold text-indigo-800 mb-2">Cara Menentukan Median:</h3>
+                    <div class="bg-white p-3 rounded border space-y-2">
+                        <p class="font-mono text-lg">1. Urutkan data dari terkecil ke terbesar</p>
+                        <p class="font-mono text-lg">2. Jika n ganjil: Median = data ke-(n+1)/2</p>
+                        <p class="font-mono text-lg">3. Jika n genap: Median = (data ke-n/2 + data ke-(n/2+1))/2</p>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-1 gap-6 mt-4">
+                    <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                        <h4 class="font-semibold text-green-800 mb-4 text-lg">✅ Contoh 1: Data Ganjil (n = 5)</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-medium text-gray-700">Langkah 1: Data asli</p>
+                                <p class="font-mono text-lg">5, 7, 3, 9, 6</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-medium text-gray-700">Langkah 2: Urutkan dari terkecil ke terbesar</p>
+                                <p class="font-mono text-lg">3, 5, 6, 7, 9</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-medium text-gray-700">Langkah 3: Coret angka dari depan dan belakang</p>
+                                <p class="font-mono text-lg"><span class="crossed-out">3</span>, <span class="crossed-out">5</span>, <span class="median-highlight">6</span>, <span class="crossed-out">7</span>, <span class="crossed-out">9</span></p>
+                                <p class="text-sm text-gray-600 mt-1">Coret 3 dan 9, lalu coret 5 dan 7. Tersisa 6 di tengah.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-medium text-gray-700">Langkah 4: Hitung posisi median</p>
+                                <p class="font-mono">n = 5 (ganjil)</p>
+                                <p class="font-mono">Posisi median = (n+1)/2 = (5+1)/2 = 3</p>
+                                <p class="font-mono">Median = data ke-3 = 6</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded border-2 border-green-300">
+                                <p class="font-bold text-green-800 text-lg">🎉 Hasil: Median = 6</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-6 rounded-lg border border-blue-200">
+                        <h4 class="font-semibold text-blue-800 mb-4 text-lg">✅ Contoh 2: Data Genap (n = 4)</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-medium text-gray-700">Langkah 1: Data asli</p>
+                                <p class="font-mono text-lg">4, 8, 2, 6</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-medium text-gray-700">Langkah 2: Urutkan dari terkecil ke terbesar</p>
+                                <p class="font-mono text-lg">2, 4, 6, 8</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-medium text-gray-700">Langkah 3: Coret angka dari depan dan belakang</p>
+                                <p class="font-mono text-lg"><span class="crossed-out">2</span>, <span class="median-highlight">4</span>, <span class="median-highlight">6</span>, <span class="crossed-out">8</span></p>
+                                <p class="text-sm text-gray-600 mt-1">Coret 2 dan 8. Tersisa 4 dan 6 di tengah.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded border">
+                                <p class="font-medium text-gray-700">Langkah 4: Hitung posisi median</p>
+                                <p class="font-mono">n = 4 (genap)</p>
+                                <p class="font-mono">Posisi median = data ke-n/2 dan ke-(n/2+1)</p>
+                                <p class="font-mono">Posisi median = data ke-4/2 dan ke-(4/2+1)</p>
+                                <p class="font-mono">Posisi median = data ke-2 dan ke-3</p>
+                                <p class="font-mono">Data ke-2 = 4, Data ke-3 = 6</p>
+                                <p class="font-mono">Median = (4 + 6)/2 = 10/2 = 5</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded border-2 border-blue-300">
+                                <p class="font-bold text-blue-800 text-lg">🎉 Hasil: Median = 5</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-yellow-50 p-4 rounded-lg">
+                    <h4 class="font-semibold text-yellow-800 mb-2">💡 Tips:</h4>
+                    <ul class="text-sm space-y-1">
+                        <li>• Selalu urutkan data terlebih dahulu</li>
+                        <li>• Perhatikan apakah jumlah data ganjil atau genap</li>
+                        <li>• Median tidak terpengaruh oleh nilai ekstrem</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kalkulator Interaktif -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-indigo-700 mb-6 flex items-center">
+                🧮 Kalkulator Median Interaktif
+            </h2>
+
+            <!-- Input Data -->
+            <div class="mb-6">
+                <label class="block text-gray-700 font-medium mb-2">Masukkan data (pisahkan dengan koma):</label>
+                <div class="flex gap-3">
+                    <input type="text" id="dataInput" 
+                           placeholder="Contoh: 5, 7, 3, 9, 6" 
+                           class="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-indigo-500 focus:outline-none text-lg">
+                    <button onclick="calculateMedian()" 
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg font-medium transition-colors">
+                        Hitung
+                    </button>
+                </div>
+                <p class="text-sm text-gray-500 mt-2">💡 Tip: Gunakan koma untuk memisahkan angka</p>
+            </div>
+
+            <!-- Hasil Perhitungan -->
+            <div id="calculationResult" class="hidden">
+                <div class="bg-gradient-to-r from-green-50 to-emerald-50 border-2 border-green-200 rounded-xl p-6">
+                    <h3 class="text-xl font-semibold text-green-800 mb-4">📋 Langkah Perhitungan:</h3>
+                    
+                    <div class="space-y-4">
+                        <div class="bg-white p-4 rounded-lg border border-green-200">
+                            <p class="font-medium text-gray-700">1. Data yang dimasukkan:</p>
+                            <p id="dataList" class="text-lg font-mono bg-gray-50 p-2 rounded mt-2"></p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-green-200">
+                            <p class="font-medium text-gray-700">2. Data setelah diurutkan:</p>
+                            <p id="sortedData" class="text-lg font-mono bg-gray-50 p-2 rounded mt-2"></p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-green-200">
+                            <p class="font-medium text-gray-700">3. Coret angka dari depan dan belakang:</p>
+                            <div id="crossingResult" class="bg-gray-50 p-3 rounded border mt-2">
+                                <p class="text-sm text-gray-600 mb-2" id="crossingDescription"></p>
+                                <div id="crossingDisplay" class="font-mono text-lg"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-green-200">
+                            <p class="font-medium text-gray-700">4. Banyak data:</p>
+                            <p id="countData" class="text-lg font-mono bg-gray-50 p-2 rounded mt-2"></p>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-lg border border-green-200">
+                            <p class="font-medium text-gray-700">5. Penentuan median:</p>
+                            <p id="medianCalculation" class="text-lg font-mono bg-gray-50 p-2 rounded mt-2"></p>
+                        </div>
+
+                        <div class="bg-gradient-to-r from-yellow-100 to-orange-100 p-6 rounded-xl border-2 border-yellow-300 pulse-animation">
+                            <p class="text-xl font-bold text-center text-orange-800">
+                                🎉 Hasil Median: <span id="finalResult" class="text-2xl text-orange-900"></span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pesan Error -->
+            <div id="errorMessage" class="hidden bg-red-50 border-2 border-red-200 rounded-lg p-4 mt-4">
+                <p class="text-red-700 font-medium">⚠️ <span id="errorText"></span></p>
+            </div>
+        </div>
+
+        <!-- Contoh Soal -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-semibold text-indigo-700 mb-6 flex items-center">
+                📝 Latihan Soal
+            </h2>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="space-y-4">
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                        <h4 class="font-semibold text-blue-800 mb-2">Soal 1: Nilai Ulangan (n ganjil)</h4>
+                        <p class="text-gray-700 mb-3">Ani mendapat nilai ulangan: 80, 75, 90, 85, 70. Berapa mediannya?</p>
+                        <button onclick="loadExample('80, 75, 90, 85, 70')" 
+                                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded text-sm transition-colors">
+                            Coba Hitung
+                        </button>
+                    </div>
+
+                    <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                        <h4 class="font-semibold text-purple-800 mb-2">Soal 2: Tinggi Badan (n genap)</h4>
+                        <p class="text-gray-700 mb-3">Tinggi badan 4 siswa (cm): 160, 165, 158, 170. Berapa mediannya?</p>
+                        <button onclick="loadExample('160, 165, 158, 170')" 
+                                class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded text-sm transition-colors">
+                            Coba Hitung
+                        </button>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                        <h4 class="font-semibold text-green-800 mb-2">Soal 3: Suhu Harian (n ganjil)</h4>
+                        <p class="text-gray-700 mb-3">Suhu dalam seminggu (°C): 28, 30, 29, 31, 27, 26, 32. Berapa mediannya?</p>
+                        <button onclick="loadExample('28, 30, 29, 31, 27, 26, 32')" 
+                                class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded text-sm transition-colors">
+                            Coba Hitung
+                        </button>
+                    </div>
+
+                    <div class="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                        <h4 class="font-semibold text-orange-800 mb-2">Soal 4: Buat Sendiri</h4>
+                        <p class="text-gray-700 mb-3">Masukkan data sendiri dan lihat bagaimana cara menentukan mediannya!</p>
+                        <button onclick="clearInput()" 
+                                class="bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded text-sm transition-colors">
+                            Mulai Buat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tips dan Kesimpulan -->
+        <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-semibold mb-4 flex items-center">
+                🎯 Kesimpulan & Tips
+            </h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="font-semibold mb-3">📌 Hal Penting:</h3>
+                    <ul class="space-y-2 text-indigo-100">
+                        <li>• Median adalah nilai tengah data yang diurutkan</li>
+                        <li>• Data harus diurutkan dari terkecil ke terbesar</li>
+                        <li>• Cara menentukan berbeda untuk n ganjil dan genap</li>
+                        <li>• Median tidak terpengaruh nilai ekstrem</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-semibold mb-3">💡 Tips Sukses:</h3>
+                    <ul class="space-y-2 text-indigo-100">
+                        <li>• Selalu urutkan data terlebih dahulu</li>
+                        <li>• Hitung jumlah data dengan teliti</li>
+                        <li>• Ingat rumus untuk n ganjil dan genap</li>
+                        <li>• Latihan dengan berbagai contoh</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-12 py-6 border-t border-indigo-200">
+            <p class="text-indigo-600 font-medium text-lg">2025 Mathnology</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateMedian() {
+            const input = document.getElementById('dataInput').value.trim();
+            const resultDiv = document.getElementById('calculationResult');
+            const errorDiv = document.getElementById('errorMessage');
+            
+            // Reset tampilan
+            resultDiv.classList.add('hidden');
+            errorDiv.classList.add('hidden');
+            
+            if (!input) {
+                showError('Silakan masukkan data terlebih dahulu!');
+                return;
+            }
+            
+            try {
+                // Parse data
+                const dataArray = input.split(',').map(item => {
+                    const num = parseFloat(item.trim());
+                    if (isNaN(num)) {
+                        throw new Error(`"${item.trim()}" bukan angka yang valid`);
+                    }
+                    return num;
+                });
+                
+                if (dataArray.length === 0) {
+                    throw new Error('Tidak ada data yang valid');
+                }
+                
+                // Urutkan data
+                const sortedArray = [...dataArray].sort((a, b) => a - b);
+                const count = sortedArray.length;
+                
+                // Hitung median
+                let median;
+                let medianExplanation;
+                
+                if (count % 2 === 1) {
+                    // Jumlah data ganjil
+                    const middleIndex = Math.floor(count / 2);
+                    median = sortedArray[middleIndex];
+                    medianExplanation = `n = ${count} (ganjil), posisi median = (${count}+1)/2 = ${middleIndex + 1}
+Median = data ke-${middleIndex + 1} = ${median}`;
+                } else {
+                    // Jumlah data genap
+                    const middleIndex1 = count / 2 - 1;
+                    const middleIndex2 = count / 2;
+                    const value1 = sortedArray[middleIndex1];
+                    const value2 = sortedArray[middleIndex2];
+                    median = (value1 + value2) / 2;
+                    medianExplanation = `n = ${count} (genap), posisi median = data ke-${middleIndex1 + 1} dan ke-${middleIndex2 + 1}
+Median = (${value1} + ${value2})/2 = ${median}`;
+                }
+                
+                // Tampilkan hasil
+                displayResult(dataArray, sortedArray, count, median, medianExplanation);
+                
+            } catch (error) {
+                showError(error.message);
+            }
+        }
+        
+        function displayResult(originalData, sortedData, count, median, explanation) {
+            // Format data asli
+            document.getElementById('dataList').textContent = originalData.join(', ');
+            
+            // Format data yang sudah diurutkan
+            document.getElementById('sortedData').textContent = sortedData.join(', ');
+            
+            // Tampilkan proses coret-mencoret
+            displayCrossingSteps(sortedData);
+            
+            // Banyak data
+            document.getElementById('countData').textContent = count + ' data';
+            
+            // Penjelasan perhitungan median
+            document.getElementById('medianCalculation').textContent = explanation;
+            
+            // Hasil akhir
+            document.getElementById('finalResult').textContent = median % 1 === 0 ? median : median.toFixed(2);
+            
+            // Tampilkan hasil dengan animasi
+            const resultDiv = document.getElementById('calculationResult');
+            resultDiv.classList.remove('hidden');
+            resultDiv.classList.add('fade-in');
+            
+            // Scroll ke hasil
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function displayCrossingSteps(sortedData) {
+            const data = [...sortedData];
+            const crossed = new Set();
+            let left = 0;
+            let right = data.length - 1;
+            
+            // Proses coret-mencoret sampai tersisa 1 atau 2 angka
+            if (data.length % 2 === 1) {
+                // Untuk data ganjil, coret sampai tersisa 1 angka di tengah
+                while (left < right) {
+                    crossed.add(left);
+                    crossed.add(right);
+                    left++;
+                    right--;
+                }
+            } else {
+                // Untuk data genap, coret sampai tersisa 2 angka di tengah
+                while (left < right - 1) {
+                    crossed.add(left);
+                    crossed.add(right);
+                    left++;
+                    right--;
+                }
+            }
+            
+            // Tampilkan hasil akhir coret-mencoret
+            const crossingDisplay = document.getElementById('crossingDisplay');
+            crossingDisplay.innerHTML = '';
+            
+            data.forEach((num, i) => {
+                const span = document.createElement('span');
+                span.textContent = num;
+                
+                if (crossed.has(i)) {
+                    span.className = 'crossed-out';
+                } else {
+                    // Highlight angka yang tidak dicoret (median)
+                    span.className = 'median-highlight';
+                }
+                
+                crossingDisplay.appendChild(span);
+                
+                if (i < data.length - 1) {
+                    crossingDisplay.appendChild(document.createTextNode(', '));
+                }
+            });
+            
+            // Deskripsi hasil
+            const crossingDescription = document.getElementById('crossingDescription');
+            const remainingCount = data.length - crossed.size;
+            
+            if (remainingCount === 1) {
+                crossingDescription.textContent = '✨ Setelah mencoret angka dari depan dan belakang, tersisa 1 angka di tengah - itulah median!';
+            } else {
+                crossingDescription.textContent = '✨ Setelah mencoret angka dari depan dan belakang, tersisa 2 angka di tengah - rata-rata keduanya adalah median!';
+            }
+        }
+        
+        function showError(message) {
+            document.getElementById('errorText').textContent = message;
+            document.getElementById('errorMessage').classList.remove('hidden');
+        }
+        
+        function loadExample(data) {
+            document.getElementById('dataInput').value = data;
+            calculateMedian();
+        }
+        
+        function clearInput() {
+            document.getElementById('dataInput').value = '';
+            document.getElementById('dataInput').focus();
+            document.getElementById('calculationResult').classList.add('hidden');
+            document.getElementById('errorMessage').classList.add('hidden');
+        }
+        
+        // Event listener untuk Enter key
+        document.getElementById('dataInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                calculateMedian();
+            }
+        });
+        
+        // Focus pada input saat halaman dimuat
+        window.addEventListener('load', function() {
+            document.getElementById('dataInput').focus();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9735ef3e95fb40dd',t:'MTc1NTkwMzA4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
